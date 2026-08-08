@@ -4,19 +4,17 @@
 
 ## 1. EXECUTIVE SUMMARY
 
-### 1.1 Objective & Scope
-The objective of this document is to establish the canonical **Information Architecture (IA), Navigation Model, and Sitemap** for Seorchable. This framework maps how user journeys are structured, identifies duplicate routes for immediate convergence, defines system-level layout patterns, and details the exact entry points connecting functional tools with the static technical documentation portal.
+### 1.1 Purpose & Scope
+This document defines the canonical **Information Architecture (IA), Navigation Model, and Sitemap** for Seorchable. This is a **PLANNING and ARCHITECTURE blueprint only**. No source code, layout configuration, or navigation components are modified during this task. All implementation details described as "Current" or "Verified" are grounded in repository facts, while all "Canonical Target", "Proposed", or "Planned" details represent the intended future architecture.
 
 ### 1.2 Core Navigation Vision
-The Seorchable navigation model converges multiple scattered widgets and duplicate pages into a single, cohesive vertical navigation sidebar (`AppSidebar`) on desktop, paired with a clean global bottom action bar (`FloatingSidebar`) for quick workspace jumping. It explicitly separates the public-facing marketing hierarchy from the secure, authenticated dashboard workspace, ensuring that:
-- **Unauthenticated visitors** navigate clean, fast, SEO-optimized marketing routes.
-- **Authenticated tenants** operate inside an immersive dashboard workspace layout that preserves the bilingual Persian (RTL) / English (LTR) layout grid while providing seamless contextual linking directly to the technical documentation portal.
+The Seorchable navigation model unifies scattered components into a single, immersive workspace. The architecture distinguishes between public marketing routes (optimised for SEO indexation) and secure authenticated workspace routes (protected by session guards). It preserves complete bilingual localization support for Persian (RTL) and English (LTR) layouts, and establishes a seamless, helper-based context connection linking active dashboard tools directly to the static technical documentation portal.
 
 ---
 
 ## 2. CANONICAL DASHBOARD STRUCTURE
 
-To ensure the workspace feels like a single unified platform rather than a collection of independent pages, we establish a **Standardized Dashboard Shell**. Every authenticated page must reside within this shell to maintain consistent layouts, headers, and menus.
+To ensure the workspace feels like a single unified product rather than a collection of independent utilities, we establish a **Standardized Dashboard Shell**. Every authenticated page must reside within this shell to maintain consistent layouts, headers, and menus.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
@@ -29,7 +27,7 @@ To ensure the workspace feels like a single unified platform rather than a colle
 │ │                      │ │  [Breadcrumbs]                                      │ │
 │ │  • Overview          │ │                                                     │ │
 │ │                      │ │  ┌───────────────────────────────────────────────┐  │ │
-│ │  • SEO Tools         │ │  │                                               │  │ │
+│ │  • SEO Intelligence  │ │  │                                               │  │ │
 │ │  • AI Visibility    │ │  │             ACTIVE IN-DASHBOARD PAGE          │  │ │
 │ │  • Content Tools     │ │  │                                               │  │ │
 │ │  • Competitive       │ │  │                                               │  │ │
@@ -43,176 +41,163 @@ To ensure the workspace feels like a single unified platform rather than a colle
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 2.1 UI Layout Standards
-1. **The Left/Right Responsive Sidebar (`AppSidebar`):**
-   - Locked to the right side on Farsi RTL layouts, and left on English LTR layouts.
-   - Collapses into a thin icon-only column on smaller viewports and slides into a hidden drawer on mobile.
-2. **The Active Workspace Panel:**
-   - Occupies the remaining viewport width, fully adaptive to flex layouts.
-   - Features a standardized breadcrumb header mapping the exact category and tool.
-3. **The Persistent Floating Navigation Pill (`FloatingSidebar`):**
-   - Centers at the bottom of the screen.
-   - Appears exclusively on workspace routes, transitioning from a compact pill to an expanded quick-jump menu on desktop, or a modal drawer on mobile.
-4. **Theme Consistency:**
-   - Utilizes custom CSS variables (`--card`, `--border`, `--background`, `--text-muted`) to ensure a smooth transition between Light and Dark modes.
+### 2.1 Verified UI Layout Components
+- **AppSidebar (Existing):** Left/Right responsive sliding navigation drawer, configured in `src/components/navigation/AppSidebar.tsx`. Dynamically renders bilingual labels (`labelFa` / `labelEn`) based on active locale and includes collapsible toggle switches.
+- **FloatingSidebar (Existing):** Center bottom-anchored, glassmorphic (`backdrop-blur-2xl`) quick-access menu situated inside `components/navigation/FloatingSidebar.tsx`. Configured to render exclusively on workspace routes (`/dashboard`, `/settings`, `/profile`) and hides on the landing homepage.
+- **ProtectedRoute (Existing):** Client-side route-guard component situated inside `src/components/ProtectedRoute.tsx`. Intercepts unauthenticated sessions and redirects them to the root landing path.
+- **LiveAnalyticsGraph (Existing):** High-DPI canvas-rendered graph module situated under `components/live-analytics/`, utilising stable mounts, zero-render loops, and delta-time delta animations to display real-time telemetry.
 
 ---
 
-## 3. CANONICAL NAVIGATION TREE
+## 3. CANONICAL NAVIGATION TREE (THE 7 PRIMARY WORKSPACE NODES)
 
-This section details the structured navigation tree for the Seorchable dashboard. It organizes features into functional parent groups, specifying each path, display icon, and default localization key.
+This section details the proposed canonical navigation tree for the unified Seorchable dashboard. It restructures current sidebar configurations to match the **seven primary product categories**.
 
-### 3.1 Sidebar Navigation Nodes (`AppSidebar`)
+*Note: Paths labeled as "Current" exist in the repository today. Paths labeled as "Target / Planned" represent the future consolidated routes.*
 
-- **0.0 Overview (پیشخوان)**
-  - Path: `/dashboard`
+- **0.0 Workspace Overview (پیشخوان)**
+  - Path: `/dashboard` *(Verified Current)*
   - Icon: `LayoutDashboard`
-  - Purpose: Real-time central KPI widget grid summarizing SEO, AI Visibility, and Citation performance.
-- **1.0 SEO Tools (بهینه‌سازی سئو)**
-  - **1.1 Technical Optimizer (بهینه‌سازی فنی)**
-    - Path: `/dashboard/seo/technical`
+  - Purpose: Unified central view presenting real-time KPI widget metrics for SEO, AI Visibility, and Brand Citations.
+- **1.0 SEO Intelligence (بهینه‌سازی و سئوی تکنیکال)**
+  - **1.1 Technical Optimizer (بهینه‌سازی فنی سئو)**
+    - Path: `/dashboard/optimization/technical` *(Verified Current)*
+    - Target Path: `/dashboard/seo/technical` *(Planned)*
     - Icon: `Settings2`
-    - Purpose: Crawlability diagnostics, robots.txt validations, sitemap syntax parsers.
-  - **1.2 Schema Generator (سازنده ساختار داده)**
-    - Path: `/dashboard/seo/schema`
-    - Icon: `Code2` (Planned Module)
-    - Purpose: Visual schema and JSON-LD markup builder.
-- **2.0 AI Visibility Tools (پایش‌های دیده‌شدن هوش مصنوعی)**
-  - **2.1 AEO Intelligence Audits (پایش‌های معنایی)**
-    - Path: `/dashboard/aeo/audits`
+    - Purpose: Crawlability analyses, robots.txt permission checks, sitemap validations, and metadata checkers.
+  - **1.2 Schema Generator (سازنده داده‌های ساختاریافته)**
+    - Path: `/dashboard/seo/schema` *(Planned / Not Yet Implemented)*
+    - Icon: `Code2`
+    - Purpose: Interactive constructor for structured JSON-LD schemas.
+- **2.0 AI Visibility Tools (پایش‌های هوش مصنوعی و GEO)**
+  - **2.1 AEO Intelligence Audits (پایش‌های دیده‌شدن هوش مصنوعی)**
+    - Path: `/dashboard/audits` *(Verified Current)*
+    - Target Path: `/dashboard/aeo/audits` *(Planned)*
     - Icon: `ShieldAlert`
-    - Purpose: Historical search engine crawling listings and new audit triggers.
-  - **2.2 Search Engine Simulator (شبیه‌ساز موتورهای هوش مصنوعی)**
-    - Path: `/dashboard/aeo/playground`
+    - Purpose: Access listings of previous crawling scorecards and trigger new real-time audits.
+  - **2.2 Prompt Playground Simulator (شبیه‌ساز موتورهای پاسخ)**
+    - Path: `/dashboard/query` *(Verified Current)*
+    - Legacy Duplicate: `/dashboard/rag` *(Verified Current)*
+    - Target Path: `/dashboard/aeo/playground` *(Planned)*
     - Icon: `Bot`
-    - Purpose: Active chat playground testing brand response attribution and synthesis risks.
+    - Purpose: Interactive chat playground verifying brand reference attribution and AI response synthesis risks.
 - **3.0 Content Tools (ابزارهای محتوا)**
   - **3.1 Content Studio (استودیو محتوا)**
-    - Path: `/dashboard/content/studio`
+    - Path: `/dashboard/content` *(Verified Current)*
+    - Target Path: `/dashboard/content/studio` *(Planned)*
     - Icon: `FileEdit`
-    - Purpose: Interactive editor tracking semantic word density and outline extraction.
-  - **3.2 Document Ingestion (ورود و ایندکس اسناد)**
-    - Path: `/dashboard/content/ingestion`
+    - Purpose: Rich text editor tracking semantic keyword density and extracting structure suggestions.
+  - **3.2 Document Ingestion (ورود و پردازش اسناد)**
+    - Path: `/dashboard/ingest` *(Verified Current)*
+    - Legacy Duplicate: `/dashboard/ingestion` *(Verified Current)*
+    - Target Path: `/dashboard/content/ingestion` *(Planned)*
     - Icon: `UploadCloud`
-    - Purpose: Document chunks vector parser and sentiment mapper.
-- **4.0 Competitive Tools (تحلیل رقبا)**
-  - **4.1 Competitor Radar (رادار رقابتی)**
-    - Path: `/dashboard/competitors/radar`
+    - Purpose: Chunks documents into vector formats and extracts localized sentiment ratings.
+- **4.0 Competitive Tools (تحلیل رقابتی)**
+  - **4.1 Competitor Radar (رادار مقایسه رقبا)**
+    - Path: `/dashboard/competitors` *(Verified Current)*
+    - Legacy Duplicate: `/dashboard/competitive` *(Verified Current)*
+    - Target Path: `/dashboard/competitors/radar` *(Planned)*
     - Icon: `Compass`
-    - Purpose: Multi-competitor polygon metrics overlay with detailed JSONB history.
-- **5.0 Brand & Citation Tools (پایش استناد و برند)**
+    - Purpose: Radar charts overlaying brand performance against competitor matrices backed by JSONB histories.
+- **5.0 Brand & Citation Tools (پایش برند و مراجع استناد)**
   - **5.1 Citation Explorer (جستجوگر مراجع استناد)**
-    - Path: `/dashboard/brand/citations`
+    - Path: `/dashboard/brand-monitoring` *(Verified Current)*
+    - Target Path: `/dashboard/brand/citations` *(Planned)*
     - Icon: `Globe`
-    - Purpose: Stream tracker showing brand mentions and real-time sentiment flags.
-- **6.0 Knowledge & Entity Tools (گراف دانش)**
-  - **6.1 Entity Graph Explorer (کاوشگر گراف دانش)**
-    - Path: `/dashboard/entities/graph`
+    - Purpose: Monitoring real-time brand mention streams, citations, and conversation sentiment ratios.
+- **6.0 Knowledge & Entity Tools (مدیریت گراف دانش)**
+  - **6.1 Knowledge Graph Explorer (کاوشگر گراف معنایی)**
+    - Path: `/dashboard/graph` *(Verified Current)*
+    - Target Path: `/dashboard/entities/graph` *(Planned)*
     - Icon: `Network`
-    - Purpose: Node-edge topological representation of tenant organizations.
+    - Purpose: Topological representation of brand entities and semantic database relationships.
 - **7.0 Analytics & Reporting (گزارش‌ها و تحلیل‌ها)**
-  - **7.1 LLM Bias & Sentiment (تحلیل سوگیری مدل‌های زبانی)**
-    - Path: `/dashboard/analytics/llm-bias`
+  - **7.1 LLM Bias & Telemetry (تحلیل سوگیری مدل‌های زبانی)**
+    - Path: `/dashboard/analytics/llm` *(Verified Current)*
+    - Target Path: `/dashboard/analytics/llm-bias` *(Planned)*
     - Icon: `BarChart3`
-    - Purpose: Multi-model sentiment indices, response bias, and token allocations.
-- **8.0 Administration & Settings (تنظیمات)**
-  - **8.1 Workspace Settings (تنظیمات فضای کاری)**
-    - Path: `/dashboard/settings`
+    - Purpose: Analysis dashboards tracking conversational biases, token allocations, and sentiment scores.
+- **8.0 Settings & Account (تنظیمات پنل)**
+  - **8.1 Workspace Profile (تنظیمات فضای کاری)**
+    - Path: `/dashboard/settings` *(Verified Current)*
     - Icon: `Sliders`
-    - Purpose: Core tenant metadata, API key storage, team permissions.
-  - **8.2 Billing & Plans (صورت‌حساب و طرح‌ها)**
-    - Path: `/dashboard/billing`
+    - Purpose: Manage team members, workspace profiles, and API credentials.
+  - **8.2 Billing Hub (مدیریت صورت‌حساب)**
+    - Path: `/dashboard/billing` *(Verified Current)*
     - Icon: `Receipt`
-    - Purpose: Core SaaS subscription cards with contextual upgrade paths.
+    - Purpose: Review quotas, mock pricing plans, and contextual upgrades.
 
 ---
 
 ## 4. CANONICAL SITEMAP
 
-To ensure clear indexing and search-friendly visibility for unauthenticated users, while protecting authenticated features, Seorchable defines three strictly separated routing layers.
+To support search-engine marketing indexation while protecting workspace security, the platform structures routes under three main conceptual scopes. All routes map to physical folder patterns structured under Next.js `src/app/[locale]/` locale parameters.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
 │                                   SEORCHABLE SITEMAP                             │
 ├──────────────────────────┬────────────────────────────┬──────────────────────────┤
-│        PUBLIC            │       AUTHENTICATED        │       DOCUMENTATION      │
+│   PUBLIC (Unauth)        │  AUTHENTICATED (Workspace) │   DOCUMENTATION (Hybrid) │
 ├──────────────────────────┼────────────────────────────┼──────────────────────────┤
-│ • /                      │ • /dashboard               │ • /docs                  │
-│ • /solutions             │ • /dashboard/seo/*         │ • /docs/architecture     │
-│ • /pricing               │ • /dashboard/aeo/*         │ • /docs/data-flow        │
-│ • /about                 │ • /dashboard/content/*     │ • /docs/event-pipeline   │
-│ • /blog                  │ • /dashboard/competitors/* │ • /docs/knowledge-graph  │
-│ • /contact               │ • /dashboard/brand/*       │ • /docs/persistence      │
-│ • /legal                 │ • /dashboard/entities/*    │ • /docs/admin-rbac       │
-│ • /login                 │ • /dashboard/analytics/*   │                          │
-│ • /register              │ • /dashboard/settings      │                          │
-│                          │ • /dashboard/billing       │                          │
+│ • /[locale]/             │ • /[locale]/dashboard      │ • /[locale]/docs         │
+│ • /[locale]/solutions    │ • /[locale]/dashboard/seo/ │ • /[locale]/docs/[slug]  │
+│ • /[locale]/pricing      │ • /[locale]/dashboard/aeo/ │                          │
+│ • /[locale]/about        │ • /[locale]/dashboard/con/ │                          │
+│ • /[locale]/contact      │ • /[locale]/dashboard/comp/│                          │
+│ • /[locale]/legal        │ • /[locale]/dashboard/bra/ │                          │
+│ • /[locale]/login        │ • /[locale]/dashboard/ent/ │                          │
+│ • /[locale]/register     │ • /[locale]/dashboard/ana/ │                          │
+│                          │ • /[locale]/dashboard/sett │                          │
+│                          │ • /[locale]/dashboard/bill │                          │
 └──────────────────────────┴────────────────────────────┴──────────────────────────┘
 ```
 
-### 4.1 Public Marketing Routes (Unauthenticated)
-- `/` (Home): Primary landing page highlighting CSS-interactive mock dashboards.
-- `/solutions`: Enterprise market segmentation (B2B SaaS, Finance, Brands).
-- `/pricing`: Comparative SaaS subscription matrix.
-- `/about`: Company history, mission, and team outline.
-- `/blog`: Educational articles on traditional SEO and AEO strategy.
-- `/contact`: Sales and customer support inquiries.
-- `/legal`: Terms of Service and Privacy Policy.
-- `/login`: Secure entrance interface.
-- `/register`: Secured workspace onboarding portal.
+### 4.1 Localized Public Marketing Routes (Unauthenticated)
+- `/[locale]/` (Home): Landing homepage presenting interactive CSS mock dashboard panels and RTL Farsi comparison matrices.
+- `/[locale]/solutions`: Displays enterprise, finance, and agency service segmentations.
+- `/[locale]/pricing`: Highlights Free, Professional, and Enterprise cards linking to registration.
+- `/[locale]/about`: Outlines company vision, team structures, and cooperative horizons.
+- `/[locale]/contact`: Forms for customer support and enterprise queries.
+- `/[locale]/login`: Input gateway enabling mock client-session writing.
+- `/[locale]/register`: Registration workflow establishing user profiles.
 
-### 4.2 Authenticated Dashboard Routes (Protected)
-- `/dashboard`: Unified dashboard overview.
-- `/dashboard/seo/technical`: Technical crawl diagnostics.
-- `/dashboard/seo/schema`: Schema builder (planned module).
-- `/dashboard/aeo/audits`: Historical listings.
-- `/dashboard/aeo/audits/[id]`: High-fidelity scorecard report.
-- `/dashboard/aeo/playground`: Active prompt simulator chat playground.
-- `/dashboard/content/studio`: Content editor.
-- `/dashboard/content/ingestion`: Text chunk upload portal.
-- `/dashboard/competitors/radar`: Radar chart comparisons.
-- `/dashboard/brand/citations`: Mention streams and brand sentiment alerts.
-- `/dashboard/entities/graph`: Knowledge Graph node map.
-- `/dashboard/analytics/llm-bias`: Analysis dashboards.
-- `/dashboard/settings`: Workspace profile, database configurations, API keys.
-- `/dashboard/billing`: Subscription plans and pricing tier upgrades.
+### 4.2 Localized Authenticated Workspace Routes (Protected)
+- `/[locale]/dashboard`: Central analytics overview.
+- `/[locale]/dashboard/seo/technical`: Technical indexability audits *(Planned route consolidation target)*.
+- `/[locale]/dashboard/seo/schema`: Visual schema generator *(Planned / Not Yet Implemented)*.
+- `/[locale]/dashboard/aeo/audits`: Previous scorecards listing *(Planned target)*.
+- `/[locale]/dashboard/aeo/audits/[id]`: Interactive detail score report *(Planned target)*.
+- `/[locale]/dashboard/aeo/playground`: AI prompt testing environment *(Planned target)*.
+- `/[locale]/dashboard/content/studio`: Editorial writing environment *(Planned target)*.
+- `/[locale]/dashboard/content/ingestion`: Document chunk vector uploader *(Planned target)*.
+- `/[locale]/dashboard/competitors/radar`: Overlay competitor radar charts *(Planned target)*.
+- `/[locale]/dashboard/brand/citations`: Mentions stream and sentiment tracking *(Planned target)*.
+- `/[locale]/dashboard/entities/graph`: Node-edge graph representations *(Planned target)*.
+- `/[locale]/dashboard/analytics/llm-bias`: Bias telemetry dashboard *(Planned target)*.
+- `/[locale]/dashboard/settings`: Workspace and tenant profile parameters *(Verified Current)*.
+- `/[locale]/dashboard/billing`: Subscription plans and contextual upgrade CTAs *(Verified Current)*.
 
 ### 4.3 Technical Documentation Portal (Hybrid Access)
-*The existing static documentation portal is fully preserved. It reads data from `src/lib/docsData.ts` and renders technical markdown for both public visitors and authenticated tenants.*
-- `/docs`: Root technical index showing documentation topics.
-- `/docs/[topic-slug]`: Individual technical documentation views.
+*The existing static documentation portal is fully preserved. It reads data from the single static file `src/lib/docsData.ts` via the `DOCS_TOPICS` export array. This eliminates client-side browser bundling issues with `fs` or `path` and provides rich Markdown rendering across both public and authenticated layouts.*
+- `/[locale]/docs`: Technical documentation index.
+- `/[locale]/docs/[topic-slug]`: Individual technical documentation page.
 
 ---
 
 ## 5. ROUTE CONSOLIDATION RECOMMENDATIONS
 
-Based on the findings of the repository audit, we identify three highly redundant routes that currently run duplicate page components. To resolve layout duplication and streamline the sitemap, we recommend immediately standardizing the routing architecture as follows:
+The repository audit revealed three highly redundant routing paths that load duplicate page components. To streamline the information architecture and prevent navigation confusion, we recommend immediately standardizing on a single canonical destination for each, backed by Next.js redirects:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                      ROUTE CONSOLIDATION STRATEGY                      │
-├───────────────────────────────────┬────────────────────────────────────┤
-│         LEGACY PATH               │          CANONICAL DESTINATION     │
-├───────────────────────────────────┼────────────────────────────────────┤
-│ • /dashboard/rag                  │ ──► /dashboard/aeo/playground      │
-│ • /dashboard/query                │ ──► /dashboard/aeo/playground      │
-│ • /dashboard/ingest               │ ──► /dashboard/content/ingestion   │
-│ • /dashboard/ingestion            │ ──► /dashboard/content/ingestion   │
-│ • /dashboard/competitive          │ ──► /dashboard/competitors/radar   │
-│ • /dashboard/competitors          │ ──► /dashboard/competitors/radar   │
-└───────────────────────────────────┴────────────────────────────────────┘
-```
-
-### 5.1 Route Merge Actions
-1. **The RAG / Query Duplicate:**
-   - **Current State:** `/dashboard/rag` and `/dashboard/query` both load the exact same page component.
-   - **Resolution:** Re-route both to `/dashboard/aeo/playground`. Create a Next.js middleware or config redirect mapping the legacy `/dashboard/rag` and `/dashboard/query` paths to `/dashboard/aeo/playground`.
+1. **The RAG / Prompt Query Duplicate:**
+   - **Current State:** `/dashboard/rag` and `/dashboard/query` both load the exact same search page component.
+   - **Target / Planned Unification:** Unify under `/dashboard/aeo/playground`. Configure standard redirects mapping the legacy paths `/dashboard/rag` and `/dashboard/query` to the new canonical location.
 2. **The Ingest / Ingestion Duplicate:**
-   - **Current State:** `/dashboard/ingest` and `/dashboard/ingestion` are completely redundant.
-   - **Resolution:** Consolidate under `/dashboard/content/ingestion`. Add redirects from legacy patterns to avoid broken historical links.
+   - **Current State:** `/dashboard/ingest` and `/dashboard/ingestion` are completely redundant paths.
+   - **Target / Planned Unification:** Unify under `/dashboard/content/ingestion`. Configure standard redirects mapping `/dashboard/ingest` and `/dashboard/ingestion` to the new location.
 3. **The Competitive / Competitors Duplicate:**
-   - **Current State:** `/dashboard/competitive` and `/dashboard/competitors` both load the competitor comparison layout.
-   - **Resolution:** Unify under `/dashboard/competitors/radar`. Implement standard redirects for legacy paths.
+   - **Current State:** `/dashboard/competitive` and `/dashboard/competitors` both load the competitor comparison charts.
+   - **Target / Planned Unification:** Unify under `/dashboard/competitors/radar`. Configure standard redirects mapping `/dashboard/competitive` and `/dashboard/competitors` to the new canonical path.
 
 ---
 
@@ -221,33 +206,34 @@ Based on the findings of the repository audit, we identify three highly redundan
 Every UI component added to the dashboard in subsequent phases must adhere to the following core UX/UI principles:
 
 ### 6.1 Progressive Disclosure
-- Always present high-level summaries (e.g. general visibility score, core robot permission summaries) first.
-- Provide detailed matrices, breakdown scorecards, and complex telemetry parameters only when the user explicitly clicks into the card detail views.
+Present high-level, aggregate summaries (such as the main AI visibility metric or standard sitemap statuses) first. Provide deep-dive telemetries, advanced model comparisons, and vector chunk details only when a user intentionally expands cards or details.
 
-### 6.2 Visual Hierarchy & Contextual Upgrades
-- Clearly distinguish between Free and Paid features.
-- Lock paid features behind **glassmorphic blur layers** instead of abrupt, page-blocking modals.
-- Every locked element must explain exactly what business benefit is unlocked and provide a direct path to the Billing panel.
+### 6.2 Contextual Documentation Help Links
+To reduce user confusion, every primary dashboard view must incorporate a clean help widget (a small Lucide `HelpCircle` icon in the breadcrumb header or card border) linking directly to its associated static technical documentation page.
 
-### 6.3 Accessibility & Contrast Compliance (WCAG)
-- Elements must maintain at least a **4.5:1 contrast ratio** for normal text.
-- Ensure Farsi text utilizes correct font classes (`font-sans` with `Yekan` fallback) and achieves maximum readability in both light and dark modes.
-
-### 6.4 Contextual Documentation Links
-- **Goal:** Minimize user confusion by linking directly from active tools to their matching technical documentation page.
-- **Implementation:** Every dashboard tool view should feature a small, elegant help widget (`HelpCircle` icon) in the breadcrumb bar or card header that links directly to its associated topic inside the static documentation portal:
-  - Technical Optimizer view links directly to `/docs/persistence-model`.
-  - AEO Intelligence Audits view links directly to `/docs/architecture`.
-  - Content Studio view links directly to `/docs/application-layer`.
-  - Competitor Radar view links directly to `/docs/domain-model`.
+#### Verified Documentation Mappings:
+- **Technical Optimizer** (`/dashboard/optimization/technical`)
+  → **Documentation Match:** [VERIFIED] Slug `persistence-model` (Enterprise Persistence & Data Modeling).
+- **AEO Intelligence Audits** (`/dashboard/audits`)
+  → **Documentation Match:** [VERIFIED] Slug `architecture` (AI Core Architecture Specification) or `data-flow` (AI Feature Data Flow & Pipelines).
+- **Content Studio** (`/dashboard/content`)
+  → **Documentation Match:** [VERIFIED] Slug `application-layer` (Application Layer & Web Frameworks).
+- **Competitor Radar** (`/dashboard/competitors` / `/dashboard/competitive`)
+  → **Documentation Match:** [VERIFIED] Slug `domain-model` (AI Domain Entities & Value Objects).
+- **Document Ingestion Portal** (`/dashboard/ingest` / `/dashboard/ingestion`)
+  → **Documentation Match:** [VERIFIED] Slug `event-pipeline` (Event-Driven Asynchronous Pipeline).
+- **LLM Analytics Dashboard** (`/dashboard/analytics/llm`)
+  → **Documentation Match:** [VERIFIED] Slug `ai-pipeline-architecture` (Large Language Model Integration).
+- **Knowledge Graph Explorer** (`/dashboard/graph`)
+  → **Documentation Match:** [VERIFIED] Slug `knowledge-graph-design` (Knowledge Graph Design Spec).
 
 ---
 
 ## 7. EXPLICITLY OUT OF SCOPE
 
-The following tasks are **explicitly out of scope** during the implementation of this dashboard IA transition:
+To secure the scope of subsequent implementation phases, the following items are **explicitly out of scope**:
 
-1. **Rebuilding the Documentation Portal:** The static data model (`src/lib/docsData.ts`) will NOT be migrated to physical disk markdown files.
-2. **Re-architecting API Routes:** Existing functional endpoints under `/api/v1/*` will remain unchanged during routing consolidation; simple file re-routing or gateway configurations will handle path changes.
-3. **Refactoring Layout Libraries:** Visual chart libraries (such as the canvas-rendered `LiveAnalyticsGraph` or SVG Radar charts) will keep their respective drawing states and mathematical engine loops.
-4. **Deploying Real Database Schemes:** RLS schema rules and tenant databases will remain as-is; mock fallback modes will continue running offline.
+1. **Rebuilding the Documentation Portal:** Static metadata elements in `src/lib/docsData.ts` will not be migrated to filesystem-based markdown.
+2. **Refactoring API Handlers:** Active API routes under `/api/v1/*` will remain untouched. Standard redirect mapping is handled at the routing layer.
+3. **Rewriting Database Schemas:** Raw SQL commands via `pg` will not be altered, and database tables will not be migrated to an ORM model.
+4. **Altering Visual Graph Engines:** Canvas-based rendering loops and custom animations within the live telemetry modules will be fully preserved.

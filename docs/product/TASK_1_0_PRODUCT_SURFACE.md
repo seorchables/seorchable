@@ -4,26 +4,21 @@
 
 ## 1. EXECUTIVE SUMMARY
 
-### 1.1 Objective & Scope
-The objective of this document is to establish the canonical **Product Surface and UX Architecture** for Seorchable. This framework defines how unauthenticated public pages transition into a single, unified, authenticated SaaS dashboard. By bringing all user-facing services under a coherent information architecture, we eliminate fragmented navigation, resolve overlapping and duplicate routes, and position SEO and AI search optimization (AEO/GEO) as complementary, first-class citizen capabilities.
+### 1.1 Purpose & Scope
+This document defines the canonical **Product Surface and UX Architecture** for Seorchable. This is a **PLANNING and ARCHITECTURE blueprint only**. No source code, database structures, billing gateways, or route configurations are modified as part of this task. All implementation details described as "Current" are verified repository facts, while all "Canonical Target" or "Proposed" details describe the intended future architecture.
 
 ### 1.2 Core Product Vision
-Seorchable is an enterprise-grade AI Visibility and SEO Optimization platform. Its core premise is that **traditional search engine optimization (SEO) and modern artificial intelligence search optimization (AEO/GEO) are not mutually exclusive; they are deeply complementary.**
-The product vision transitions Seorchable from a collection of isolated utilities into a **Unified Workspace** where:
-1. **Unauthenticated users** are welcomed by high-fidelity educational and marketing landing pages with clear calls-to-action (CTAs) pointing to the unified workspace.
-2. **Authenticated users** navigate a single SaaS dashboard environment that adapts to their active entitlement tier (Free vs. Paid) using elegant progressive disclosure and high-fidelity "glassmorphic" locking paradigms instead of jarring blocks.
+Traditional search engine optimization (SEO) and modern artificial intelligence search optimization (AEO/GEO) are not mutually exclusive; they are deeply complementary. Seorchable positions both as first-class, equal-priority product capabilities. Traditional SEO secures crawlability, indexability, and clean schema references, while AI Search Optimization (AEO/GEO) manages brand visibility, synthesis risks, and response citations across generative AI systems.
 
-### 1.3 Key Architectural Decisions
-- **Bilingual Interface Support:** Maintain fully localized English (LTR) and Persian (RTL) views across both marketing and dashboard layouts.
-- **Theme-Aware Aesthetic Integrity:** Maintain absolute contrast and WCAG readability across both Dark and Light themes.
-- **Tenant Context Isolation:** Leverage the underlying multi-tenant context leasing architecture while presenting a clean client-side tenant/workspace selection workflow.
-- **Zero-Implementation Blueprints:** This document serves as a logical planning guide. No database migrations, billing APIs, or UI codebases will be refactored or modified in this planning phase.
+The product vision transitions Seorchable into a unified, authenticated SaaS dashboard workspace:
+- **Unauthenticated Users** land on explanatory, localized public marketing and product pages.
+- **Authenticated Users** enter one unified, tenant-isolated dashboard workspace where Free capabilities are ready to use and Paid capabilities are visible but locked behind elegant glassmorphic overlays with upgrade CTAs.
 
 ---
 
-## 2. PRODUCT TAXONOMY
+## 2. PRODUCT TAXONOMY (THE SEVEN CANONICAL CATEGORIES)
 
-To eliminate fragmented nomenclature and organize Seorchable’s features into a cohesive suite, we establish a canonical taxonomy across **eight primary product categories**.
+To eliminate fragmented nomenclature and organize Seorchable’s features, we establish a unified taxonomy organized into **seven primary product categories**. Traditional "Technical SEO" is classified as a core capability within the broader **SEO Intelligence** category, ensuring a clean and consistent taxonomic hierarchy throughout the platform.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -33,185 +28,159 @@ To eliminate fragmented nomenclature and organize Seorchable’s features into a
          ┌──────────────────────────────────┴──────────────────────────────────┐
          ▼                                                                     ▼
 ┌─────────────────────────────────┐                                 ┌──────────────────────────────────┐
-│        SEO INTELLIGENCE         │                                 │     AI VISIBILITY / AEO / GEO    │
+│      1. SEO INTELLIGENCE        │                                 │   2. AI VISIBILITY / AEO / GEO   │
 ├─────────────────────────────────┤                                 ├──────────────────────────────────┤
-│ • Technical SEO Optimizer       │                                 │ • AEO Intelligence Audits        │
-│ • Schema & Structured Data      │                                 │ • AI Visibility Scorecard        │
-│ • Crawlability & Indexability   │                                 │ • Search Engine Simulator        │
+│ • [Verified] Technical Optimizer│                                 │ • [Verified] AEO Intel Audits    │
+│ • [Planned] Schema Generator    │                                 │ • [Verified] AI Scorecard Detail │
+│ • [Verified] Crawler Engine     │                                 │ • [Verified] Prompt Simulator    │
 └─────────────────────────────────┘                                 └──────────────────────────────────┘
          ┌──────────────────────────────────┼──────────────────────────────────┐
          ▼                                  ▼                                  ▼
 ┌─────────────────────────────────┐ ┌─────────────────────────────────┐ ┌──────────────────────────────────┐
-│      CONTENT INTELLIGENCE       │ │     COMPETITIVE INTELLIGENCE    │ │    BRAND & CITATION INTELLIGENCE │
+│     3. CONTENT INTELLIGENCE     │ │   4. COMPETITIVE INTELLIGENCE   │ │  5. BRAND & CITATION INTEL.      │
 ├─────────────────────────────────┤ ├─────────────────────────────────┤ ├──────────────────────────────────┤
-│ • Content Studio                │ │ • Competitor Comparison Radar   │ │ • Brand Authority Index          │
-│ • Document Ingestion Portal     │ │ • Strategy Opportunity Map      │ │ • Web Citation Alert Stream     │
+│ • [Verified] Content Studio     │ │ • [Verified] Competitor Radar   │ │ • [Verified] Brand Auth Index    │
+│ • [Verified] Document Ingestion │ │ • [Planned] Opp. Strategy Map   │ │ • [Verified] Citation Alerts     │
 └─────────────────────────────────┘ └─────────────────────────────────┘ └──────────────────────────────────┘
          ┌──────────────────────────────────┴──────────────────────────────────┐
          ▼                                                                     ▼
 ┌─────────────────────────────────┐                                 ┌──────────────────────────────────┐
-│     KNOWLEDGE & ENTITY INTEL.   │                                 │       ANALYTICS & REPORTING      │
+│   6. KNOWLEDGE & ENTITY INTEL.  │                                 │     7. ANALYTICS & REPORTING     │
 ├─────────────────────────────────┤                                 ├──────────────────────────────────┤
-│ • Interactive Knowledge Graph   │                                 │ • LLM Bias & Sentiment Trackers  │
-│ • Entity Extraction Engine      │                                 │ • PDF Scorecard Exports          │
+│ • [Verified] Interactive Graph  │                                 │ • [Verified] LLM Bias Analytics  │
+│ • [Planned] Schema Exports      │                                 │ • [Verified] Sentiment Trackers  │
 └─────────────────────────────────┘                                 └──────────────────────────────────┘
 ```
 
-### 2.1 The Eight Canonical Categories
-1. **SEO Intelligence:** Traditional optimization tooling checking standard web parameters (schema markup, robots.txt, canonical links, tags, and crawl metadata) to verify absolute indexability.
-2. **AI Visibility / AEO / GEO:** Advanced analytics measuring brand visibility across AI search assistants (Perplexity, Gemini, Claude, OpenAI). Includes simulated user prompts, response attribution tracking, and synthesis risk analysis.
-3. **Content Intelligence:** AI-assisted authoring engines that check semantic density, recommend missing terminology, and map document chunks to RAG embeddings.
-4. **Technical SEO:** Specific structural diagnostics detailing code compliance, mobile responsiveness, and schema validity.
-5. **Competitive Intelligence:** Multi-competitor comparison models that contrast a tenant's site with industry benchmarks, mapping performance on a multi-metric radar interface.
-6. **Brand & Citation Intelligence:** Scanners that discover brand mentions across reference citations, indexing search engine authority and real-time citation sentiment.
-7. **Knowledge Graph / Entity Intelligence:** Graph databases and entity modeling engines displaying semantic connections between people, products, and organizations in interactive nodes.
-8. **Analytics & Reporting:** Live analytics platforms presenting usage metrics, LLM response profiles, token tallies, and automated, client-ready report generators.
+### 2.1 Taxonomic Definitions & Scope
+
+1. **SEO Intelligence (including Technical SEO):** Core technical crawls, robot permissions, indexability diagnostics, sitemap verification, and JSON-LD schema audits.
+2. **AI Visibility / AEO / GEO:** Analytics measuring visibility across leading AI models (Gemini, Claude, GPT-4, Perplexity), simulated user prompts, synthesis risks, and response attribution scorecard reporting.
+3. **Content Intelligence:** AI-assisted editorial environments mapping document chunking, semantic word checks, terminology optimization, and vector ingestion.
+4. **Competitive Intelligence:** Multi-competitor analytics comparing brand performance on multi-metric radar views and storing comparative historical metrics.
+5. **Brand & Citation Intelligence:** Mention alerts, brand authority indexes, web citation streams, and AI conversation sentiment tracking.
+6. **Knowledge Graph / Entity Intelligence:** Topological node-edge graph maps representing organization entity networks and structured data connections.
+7. **Analytics & Reporting:** Live analytics presenting model bias counters, token consumption trackers, usage reports, and scheduling exports.
 
 ---
 
 ## 3. COMPLETE CURRENT-SERVICE MIGRATION MATRIX
 
-The following matrix documents the migration path for all ten active services discovered during the repository audit. It defines how each service transitions from its current fragmented layout to a unified dashboard paradigm.
+The following matrix maps Seorchable's **10 user-facing services** from their current repository layouts to their proposed canonical targets in the unified dashboard.
 
-| Service ID | Current Service Name (UI) | Current Route | Implementation Maturity | Proposed Category | Proposed Destination | Type | Free / Paid Model | Public Page Disposition | Migration Priority | Dependencies & Blockers |
+*Note: All current routes are verified to exist in the codebase today. Proposed routes represent the planned target locations.*
+
+| Service ID | Current Service Name (UI) | Verified Current Route | Current Implementation Maturity | Proposed Category | Proposed Canonical Target Route | Type | Proposed Free / Paid Entitlement | Existing Public Page Disposition | Migration Priority | Dependencies & Blockers |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SRV-001** | **AEO Intelligence Audits** | `/dashboard/audits` | PRODUCTION IMPLEMENTED | AI Visibility / AEO / GEO | `/dashboard/aeo/audits` | Standalone Page | **FREE:** 3 audits/mo.<br>**PAID:** Unlimited audits, deep site crawls. | Transformed into a product showcase landing page. | **HIGH** | None. Backend is highly stable. |
-| **SRV-002** | **AEO Scorecard / Audit Detail** | `/dashboard/audits/[id]` | PRODUCTION IMPLEMENTED | AI Visibility / AEO / GEO | `/dashboard/aeo/audits/[id]` | Standalone Page | **FREE:** General visibility score, first 3 recommendations.<br>**PAID:** Full scorecard, AI mitigation suggestions, interactive timeline. | Interactive mock dashboard displayed on root homepage. | **HIGH** | SRV-001 migration. |
-| **SRV-003** | **Brand & Citation Monitoring** | `/dashboard/brand-monitoring` | MOCK / SIMULATION | Brand & Citation Intelligence | `/dashboard/brand/citations` | Standalone Page | **FREE:** View 5 latest citations, basic Authority index.<br>**PAID:** Live sentiment analysis, real-time alert streams, CSV export. | Product marketing landing page detailing "AI Mention Management". | **MEDIUM** | Requires real-time citation stream connection in subsequent phases. |
-| **SRV-004** | **AEO RAG Query Dashboard** | `/dashboard/query` (with duplicate `/dashboard/rag`) | PARTIALLY IMPLEMENTED | AI Visibility / AEO / GEO | `/dashboard/aeo/playground` | Standalone Tool | **FREE:** 10 test queries/day, standard LLM fallback.<br>**PAID:** Unlimited queries, custom corpus loading, full source node tracer. | Playground marketing page featuring mock chat interfaces with CTAs. | **HIGH** | Consolidate duplicate `/dashboard/rag` route. |
-| **SRV-005** | **Content Studio** | `/dashboard/content` | PRODUCTION IMPLEMENTED | Content Intelligence | `/dashboard/content/studio` | Standalone Tool | **FREE:** Basic Persian text editor, standard terms checker.<br>**PAID:** Firecrawl competitor URL outline generator, AI-suggested content expansion. | B2B marketing copy outlining the "AI Content Lifecycle". | **MEDIUM** | Firecrawl API key configuration. |
-| **SRV-006** | **Competitive Analysis** | `/dashboard/competitive` (with duplicate `/dashboard/competitors`) | PRODUCTION IMPLEMENTED | Competitive Intelligence | `/dashboard/competitors/radar` | Dashboard Widget & Standalone View | **FREE:** Compare 1 competitor, view basic radar overlap.<br>**PAID:** Unlimited competitors, deep JSONB history, automatic threat tracking. | Competitive Comparison static pricing table on home route. | **MEDIUM** | Consolidate duplicate `/dashboard/competitors` route. |
-| **SRV-007** | **Knowledge Graph Explorer** | `/dashboard/graph` | PARTIALLY IMPLEMENTED | Knowledge & Entity Intelligence | `/dashboard/entities/graph` | Standalone Page | **FREE:** Read-only node graph of first 20 entities.<br>**PAID:** Full Graph schema export, interactive entity editing, manual node inject. | Visual interactive marketing animation illustrating "Enterprise Knowledge Graphing". | **MEDIUM** | Real-time RDF/KG database population sync. |
-| **SRV-008** | **Technical SEO Optimization** | `/dashboard/optimization/technical` | PRODUCTION IMPLEMENTED | SEO Intelligence | `/dashboard/seo/technical` | Standalone Tool | **FREE:** Scan robots.txt and sitemap syntax.<br>**PAID:** Extracted JSON-LD verification, depth audits, custom schema generator. | Marketing sub-page highlighting technical health diagnostic tools. | **HIGH** | Backend crawler is fully functional; needs UI layout updates. |
-| **SRV-009** | **Document Ingestion Portal** | `/dashboard/ingest` (with duplicate `/dashboard/ingestion`) | PRODUCTION IMPLEMENTED | Content Intelligence | `/dashboard/content/ingestion` | Module inside Content Studio | **FREE:** Max file size 1MB, 3 docs total storage.<br>**PAID:** Unlimited documents, bulk drag-and-drop, automated text chunking tuning. | Integrate explanation into Content Studio marketing pages. | **LOW** | Consolidate duplicate `/dashboard/ingestion` route. |
-| **SRV-010** | **LLM Analytics Dashboard** | `/dashboard/analytics/llm` | PRODUCTION IMPLEMENTED | Analytics & Reporting | `/dashboard/analytics/llm-bias` | Dashboard Widget & Module | **FREE:** Standard model distribution charts.<br>**PAID:** Sentiment trend analysis, multi-model bias matrices, token price calculator. | Highlighted in Pricing tier tables as "Advanced Bias Monitoring". | **LOW** | Underlying sentiment extraction services must be configured. |
+| **SRV-001** | **AEO Intelligence Audits** | `/dashboard/audits` | PRODUCTION IMPLEMENTED | AI Visibility / AEO / GEO | `/dashboard/aeo/audits` | Standalone Page | **FREE:** 3 audits per month (Proposed limit).<br>**PAID:** Unlimited audits, recursive site-wide crawls (Planned). | Transformed into an educational product introduction landing page. | **HIGH** | None. Backend is highly stable. |
+| **SRV-002** | **AEO Scorecard / Audit Detail** | `/dashboard/audits/[id]` | PRODUCTION IMPLEMENTED | AI Visibility / AEO / GEO | `/dashboard/aeo/audits/[id]` | Standalone Page | **FREE:** View aggregate score, 3 Recommendations (Proposed limit).<br>**PAID:** Access full detailed scorecard, complete AI recommendations. | Simulated on root home landing page using interactive mock views. | **HIGH** | Consolidating SRV-001 target routing. |
+| **SRV-003** | **Brand & Citation Monitoring** | `/dashboard/brand-monitoring` | MOCK / SIMULATION | Brand & Citation Intelligence | `/dashboard/brand/citations` | Standalone Page | **FREE:** View latest 5 citations, basic Brand Authority (Proposed limit).<br>**PAID:** Real-time stream alerts, full sentiment index, CSV downloads. | Product marketing landing page detailing "AI Citation Management". | **MEDIUM** | Ingestion feeds integration for live citation crawls. |
+| **SRV-004** | **AEO RAG Query Dashboard** | `/dashboard/query` (Duplicate: `/dashboard/rag`) | PARTIALLY IMPLEMENTED (Real chat with mock DB fallback) | AI Visibility / AEO / GEO | `/dashboard/aeo/playground` | Standalone Tool | **FREE:** 10 queries per day (Proposed limit).<br>**PAID:** Unlimited queries, full RAG retrieval node sources trace view. | Public landing page displaying interactive mock prompts and CTAs. | **HIGH** | Merge redundant `/dashboard/query` and `/dashboard/rag` routes. |
+| **SRV-005** | **Content Studio** | `/dashboard/content` | PRODUCTION IMPLEMENTED | Content Intelligence | `/dashboard/content/studio` | Standalone Tool | **FREE:** Basic text editor, Persian terms check (Proposed limit).<br>**PAID:** Competitor URL outline scraping, automated outline creation. | Explains "AEO Copywriting workflows" to unauthenticated users. | **MEDIUM** | Firecrawl API key configurations. |
+| **SRV-006** | **Competitive Analysis** | `/dashboard/competitive` (Duplicate: `/dashboard/competitors`) | PRODUCTION IMPLEMENTED | Competitive Intelligence | `/dashboard/competitors/radar` | Dashboard Widget & Standalone View | **FREE:** Compare 1 competitor on Radar (Proposed limit).<br>**PAID:** Compare up to 5 competitors, store historical JSONB metrics. | Static competitive comparison table on root pricing page. | **MEDIUM** | Unify duplicate `/dashboard/competitive` and `/dashboard/competitors` routes. |
+| **SRV-007** | **Knowledge Graph Explorer** | `/dashboard/graph` | PARTIALLY IMPLEMENTED (Interactive radar canvas) | Knowledge & Entity Intelligence | `/dashboard/entities/graph` | Standalone Page | **FREE:** Read-only graph, max 20 entities (Proposed limit).<br>**PAID:** Full interactive graph, add/delete nodes, JSON-LD export. | Visual interactive marketing animation illustrating "Brand Graphing". | **MEDIUM** | Syncing GraphStore with active PostgreSQL schema tables. |
+| **SRV-008** | **Technical SEO Optimization** | `/dashboard/optimization/technical` | PRODUCTION IMPLEMENTED | SEO Intelligence | `/dashboard/seo/technical` | Standalone Tool | **FREE:** Analyze robots.txt, sitemap syntax (Proposed limit).<br>**PAID:** Full structured data extractor, depth crawling errors. | Public sub-page outlining technical health diagnostic crawlers. | **HIGH** | Layout adjustment within the unified shell. |
+| **SRV-009** | **Document Ingestion Portal** | `/dashboard/ingest` (Duplicate: `/dashboard/ingestion`) | PRODUCTION IMPLEMENTED | Content Intelligence | `/dashboard/content/ingestion` | Module inside Content Studio | **FREE:** Upload up to 3 files, max 1MB each (Proposed limit).<br>**PAID:** Unlimited ingestion, bulk drag-and-drop, full chunk tuner. | Integrated as a feature highlight within Content Studio solutions. | **LOW** | Consolidate duplicate `/dashboard/ingest` and `/dashboard/ingestion` routes. |
+| **SRV-010** | **LLM Analytics Dashboard** | `/dashboard/analytics/llm` | PRODUCTION IMPLEMENTED | Analytics & Reporting | `/dashboard/analytics/llm-bias` | Dashboard Widget & Standalone View | **FREE:** Aggregate model response count chart (Proposed limit).<br>**PAID:** Bias matrices, multi-model sentiment trends, token calculator. | Listed in marketing tiers as "Conversational Bias Telemetry". | **LOW** | Underlying sentiment extraction services must be configured. |
 
 ---
 
 ## 4. FREE / PAID UX MODEL (THE PREMIUM GATEWAY)
 
-To ensure high conversions without frustrating active users, Seorchable adopts a **non-intrusive progressive disclosure model**. There are no disruptive alert modal blocks. Instead, locked capabilities are woven directly into the dashboard layout.
+### 4.1 progressive Disclosure and Non-Intrusive Gating
+Rather than blocking workspace access with intrusive alert modals, Seorchable adopts a **progressive disclosure model** where paid features are elegantly integrated into the visual layout but marked as premium:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        COMPETITIVE RADAR PANEL                         │
-├────────────────────────────────────────────────────────────────────────┤
-│  Your Score: 82% (Optimized)  │  Industry Average: 68%                 │
-│                                                                        │
-│  [──────────────────── LOCKED DATA VIEW ────────────────────]          │
-│  ┌────────────────────────────────────────────────────────┐            │
-│  │                                                        │            │
-│  │             🔒 UNLOCK MULTI-COMPETITOR COMPARISON       │            │
-│  │  Gain absolute competitive clarity. Compare your brand  │            │
-│  │  directly with up to 5 industry competitors simultaneously.│         │
-│  │                                                        │            │
-│  │                  [ UPGRADE TO PROFESSIONAL ]           │            │
-│  └────────────────────────────────────────────────────────┘            │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-### 4.1 UI Design Paradigms for Gating
-
-#### 4.1.1 Glassmorphic Locking Overlay
-- **Visual Presentation:** Premium charts, lists, and advanced tables render their respective containers normally with sample/blurred data, covered by a CSS class:
+- **Glassmorphic Blur Overlay:** Premium charts (such as detailed multi-competitor comparison lines or multi-model bias matrices) are rendered using sample data obscured with a light, theme-aware CSS filter:
   ```css
   .premium-blur-overlay {
     backdrop-filter: blur(8px);
     background: rgba(var(--background-rgb), 0.35);
   }
   ```
-- **Call-to-Action:** A centered, highly readable card containing:
-  - An illustrative icon (Lucide `Sparkles` or `Lock` inside a gradient circle).
-  - Clear, persuasive copy explaining the exact business benefit of unlocking the feature (e.g., *"Unlock real-time Google Gemini search tracking to monitor brand citation indexes daily."*).
-  - A prominent gradient action button pointing to `/dashboard/billing` (e.g., `ارتقا به پنل حرفه‌ای` / "Upgrade to Professional").
+- **Call-to-Action Card:** A card centered over the blurred visualization displaying a clear business-benefit description (e.g., *"Unlock real-time Google Gemini search tracking to monitor brand citation indexes daily."*) and a direct action button linking to `/dashboard/billing` (`ارتقا به پنل حرفه‌ای` / "Upgrade to Professional").
+- **Visual Badges & Lock Icons:** Paid sidebar links and button states feature a subtle lock icon (Lucide `Lock` or `Sparkles` gradient icon) alongside the "Premium" label, preparing the user for the contextual upgrade flow.
 
-#### 4.1.2 Unified Billing Hub (`/dashboard/billing`)
-- A central dashboard panel displaying the three SaaS plans:
-  1. **Free Plan (رایگان):** $0/mo. Limited queries, basic single-site crawlers, and read-only graphs.
-  2. **Professional Plan (حرفه‌ای):** Self-service core paid workspace. Full SEO & AI audit tools, competitor tracking, and RAG playgrounds.
-  3. **Enterprise Plan (سازمانی):** High-volume crawling, customized entity graphs, and dedicated LLM analytics dashboard tracking bias parameters.
-- Users can simulate triggering onboarding flows directly in the interface without real Stripe credit-card configurations.
+### 4.2 Proposed SaaS Pricing Tier Alignments
 
-#### 4.1.3 Contextual Inline Upgrades
-- Small badge labels (`PREMIUM` or `حرفه‌ای`) render on sidebar navigation items that require a paid tier.
-- A user on the Free tier can click the sidebar item; instead of rendering an error page, the dashboard loads a high-fidelity landing screen detailing the tool’s power, showing interactive previews, and offering an instant upgrade form.
+*Note: All pricing, quotas, and limits listed below are **Proposed Entitlements** for planning the product surface and do not represent active codebase locks.*
 
----
-
-## 5. PUBLIC-PAGE ↔ DASHBOARD RELATIONSHIP
-
-The product separates the public layer from the workspace to maintain search-engine marketing indexability while keeping the operational dashboard secure.
-
-```
-   UNAUTHENTICATED LANDING                 SECURE DASHBOARD WORKSPACE
- ┌─────────────────────────┐             ┌─────────────────────────────┐
- │  Landing Home (/[id])   │             │  Overview (/dashboard)      │
- │  • Markets SEO + GEO    ├─► Register  │  • Unified active widget map│
- ├─────────────────────────┤   / Login   ├─────────────────────────────┤
- │  Solutions (/solutions) ├────────────►│  AI Audits (/aeo/audits)    │
- ├─────────────────────────┤             ├─────────────────────────────┤
- │  Pricing (/pricing)     │             │  Billing Hub (/billing)     │
- └─────────────────────────┘             └─────────────────────────────┘
-```
-
-### 5.1 Public Transition Strategy
-1. **The Root Homepage (`/[locale]/page.tsx`):**
-   - Retains its interactive mock dashboard previews.
-   - Provides clear explanatory sections contrasting traditional SEO with GEO (the Farsi B2B comparison matrix).
-   - Serves as the primary registration acquisition node.
-2. **Product Pages (/solutions, /pricing):**
-   - Detail the business mechanics of Seorchable.
-   - Do not contain active form fields or functional editors. Instead, they lead users to the authentication boundary (`/[locale]/register` or `/[locale]/login`).
-3. **Seamless Redirects:**
-   - Authenticated sessions hitting the homepage are automatically redirected to `/dashboard` to safeguard workspace continuity.
-   - Unauthenticated visits to any `/dashboard/*` sub-route are safely intercepted by the `<ProtectedRoute>` component and redirected to `/[locale]/login`.
+1. **Free Tier (رایگان) — Proposed Entitlements:**
+   - Single-site crawl, maximum 3 basic audits per month.
+   - 10 test prompt simulator queries per day.
+   - Technical SEO crawler limited to standard homepage meta tags and basic robots.txt parsing.
+   - Read-only Knowledge Graph and single competitor radar comparison.
+2. **Professional Tier (حرفه‌ای) — Proposed Entitlements:**
+   - 100 deep crawls and detailed scorecard audits per month.
+   - Unlimited prompt simulator queries and custom corpus loading.
+   - Complete technical SEO crawler with full JSON-LD structured schema validation.
+   - Interactive Knowledge Graph modeling and up to 5 concurrent competitor radar comparisons.
+   - Full CSV/PDF report downloads.
+3. **Enterprise Tier (سازمانی) — Proposed Entitlements:**
+   - Unlimited high-volume site-wide crawls and priority scheduling.
+   - Fully dedicated LLM Analytics dashboard, bias trackers, and sentiment extraction.
+   - Bulk document ingestion with optimized chunk parsing.
+   - Multi-user workspace administration with RBAC configurations.
 
 ---
 
-## 6. MIGRATION PHASES
+## 5. PUBLIC-PAGE ↔ SECURE DASHBOARD RELATIONSHIP
 
-We propose a structured, five-phase logical migration to execute this product transition seamlessly.
+The application maintains a clear boundary between the Public Marketing Layer (indexed by search engines) and the Authenticated Dashboard Layer (protected by session guards).
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│     PHASE 1     │     │     PHASE 2     │     │     PHASE 3     │     │     PHASE 4     │     │     PHASE 5     │
-│  IA Blueprint   │ ──► │  Route Harmon.  │ ──► │  Sidebar Shell  │ ──► │ Premium Gating  │ ──► │ Validation Sync │
-│   (Current)     │     │ (Merge Redund.) │     │  (Nav Consol.)  │     │ (Blur Overlays) │     │  (Full Audit)   │
-└─────────────────┘     └─────────────────┘     └─────────────────┘     └─────────────────┘     └─────────────────┘
-```
+### 5.1 Route Localization Mappings
+Seorchable operates on Next.js App Router localization patterns where all user-visible routes are prefixed with the locale parameter `/[locale]/` (e.g., `/fa/` or `/en/`). The layout dynamically assigns the reading layout (`dir="rtl"` for Persian, `dir="ltr"` for English) based on this parameter:
+
+- **Public Marketing Transition:**
+  Unauthenticated visits to `/about`, `/pricing`, or `/solutions` are handled natively at `src/app/[locale]/about/page.tsx`, `src/app/[locale]/pricing/page.tsx`, and `src/app/[locale]/solutions/page.tsx`. These pages present static feature explanations and direct users to register or log in.
+- **Authentication Handshake:**
+  The login (`/[locale]/login`) and registration (`/[locale]/register`) pages capture user inputs and set client-side credentials (`auth_session_user` in `localStorage`) while setting secure, httpOnly cookies via server actions (`loginAction` in `src/app/actions/auth.ts`) to maintain server-side tenant-context parsing.
+- **Authenticated Guarding:**
+  All workspace routes are nested under `/dashboard` (e.g., `/[locale]/dashboard/*`). The client-side `<ProtectedRoute>` interceptor reads the authentication status:
+  - Unauthenticated requests are redirected back to the root landing page (`/[locale]/`).
+  - Authenticated sessions are permitted access, with database requests wrapped in `TenantContextManager.runWithTenantContext` to guarantee PostgreSQL row-level security boundaries.
+  - Authenticated users attempting to view the landing homepage are automatically redirected to `/[locale]/dashboard` to preserve workflow continuity.
+
+---
+
+## 6. MIGRATION PHASES (FUTURE TARGET ROADMAP)
+
+This section details the proposed five-phase migration timeline to consolidate Seorchable's interface into the target unified workspace.
+
+*Note: Phase 1 is currently underway. Phases 2 through 5 represent planned target states.*
 
 ### Phase 1: Planning and IA Blueprint (Current State)
-*Establish the detailed taxonomy, navigation maps, and current-service inventory. Review files are created with zero code changes.*
+- Establish canonical taxonomy, current-service inventory, and sitemaps.
+- Draft technical UX plans with zero code modifications to ensure database and schema stability.
 
-### Phase 2: Route Harmonization & Consolidation
-*Execute the physical consolidation of redundant paths. Standardize endpoint naming and directory layouts:*
-- Redirect `/dashboard/rag` strictly to `/dashboard/aeo/playground` (keeping `/dashboard/query` as an legacy router if necessary).
-- Merge `/dashboard/ingestion` and `/dashboard/ingest` under `/dashboard/content/ingestion`.
-- Merge `/dashboard/competitors` under `/dashboard/competitors/radar`.
+### Phase 2: Route Harmonization & Consolidation (Target / Planned)
+- Physical convergence of redundant duplicate folders in `src/app/[locale]/dashboard/`.
+- Merge `/dashboard/rag` and `/dashboard/query` under a single target folder `/dashboard/aeo/playground`.
+- Merge `/dashboard/ingest` and `/dashboard/ingestion` under `/dashboard/content/ingestion`.
+- Merge `/dashboard/competitive` and `/dashboard/competitors` under `/dashboard/competitors/radar`.
+- Configure Next.js server-side redirects in `next.config.ts` to redirect old routes seamlessly to new targets.
 
-### Phase 3: Sidebar Shell & Navigation Consolidation
-*Update the global navigation architecture. Re-align the `AppSidebar` and `FloatingSidebar` components to use the new canonical routes:*
-- Re-group links into clear taxonomy buckets: SEO, AI Visibility, Content, Competitive, Analytics, Workspace Settings.
-- Implement desktop responsive sliding layouts and keep bottom floating quick-access pills focused on dashboard shortcuts.
+### Phase 3: Shell and Navigation Consolidation (Target / Planned)
+- Update the `AppSidebar` and `FloatingSidebar` menus to match the canonical 7-category taxonomy.
+- Clean up any mixed marketing links within the authenticated drawer.
+- Implement responsive drawer transitions and preserve contrast ratios in Light and Dark themes.
 
-### Phase 4: Free/Paid UI Gating Implementation
-*Introduce high-fidelity UI gating parameters across all widgets. Apply glassmorphic blur CSS components to paid-tier views:*
-- Inject mock entitlement properties into client-side stores or localized session states.
-- Embed contextual "Upgrade" CTA cards that link smoothly to `/dashboard/billing`.
+### Phase 4: Free/Paid UI Gates Integration (Target / Planned)
+- Introduce theme-aware CSS blur filters to premium-tier workspace cards.
+- Integrate "Upgrade to Professional" CTA panels linking to `/dashboard/billing`.
+- Incorporate simple localized entitlement state variables inside client-side context hooks.
 
-### Phase 5: Verification and Final Documentation Sync
-*Run comprehensive end-to-end user flows verifying mobile responsiveness, theme contrast ratios, and localization mappings:*
-- Run Playwright test suites to ensure zero layout regressions.
-- Update technical documentation objects inside `src/lib/docsData.ts` to reflect consolidated paths.
+### Phase 5: Verification, Validation, and Documentation Sync (Target / Planned)
+- Execute comprehensive Playwright end-to-end tests to verify RTL/LTR rendering, responsive layouts, and authentication guards.
+- Sync helper document cards and help buttons with static metadata slugs stored in `src/lib/docsData.ts`.
 
 ---
 
 ## 7. EXPLICITLY OUT OF SCOPE
 
-To maintain strict project boundaries and optimize architectural throughput, the following initiatives are **explicitly out of scope** during this dashboard product transition:
+To secure the scope of subsequent implementation phases, the following items are **explicitly out of scope**:
 
-1. **Stripe/Payment Gateway Coding:** No actual credit card gateways or webhooks will be coded or integrated.
-2. **Database Engine Refactoring:** The raw SQL driver model (`pg`) will not be rewritten to Drizzle, and the tenant isolated schema models will not be modified.
-3. **Security Boundary Overhaul:** Real token-based OAuth / stateless cookie provider models will not replace the mock `localStorage` session authentication during this phase.
-4. **Scraping Infrastructure Rebuilding:** No changes to Firecrawl's Node SDK execution limits, scheduling, or HTML extraction loops.
-5. **UI Redesign Re-theming:** The existing tailwind configuration and core visual primitives (glassmorphic gradient frames, colors) will remain intact.
+1. **Active Stripe/Payment Gateways Integration:** No real credit-card transactions, webhook handlers, or actual merchant payment integrations will be implemented.
+2. **Database Engine Refactoring:** The raw SQL driver model (`pg`) will not be replaced with Drizzle ORM, and the underlying tenant row-level security logic will not be altered.
+3. **Session State Server migration:** The client-side `localStorage` authentication model will remain as-is for local development, backed by secure cookie synchronization during server actions.
+4. **Scraping SDK Rewriting:** No modifications will be made to Firecrawl's extraction parameters or Cheerio-based metadata parser loops.
+5. **Theme Design Overhaul:** Existing Tailwind parameters, custom glassmorphic gradient definitions, and brand variables will be fully preserved.
